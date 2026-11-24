@@ -1,0 +1,36 @@
+SALT & SOUND SPORTFISHING — UPDATE (December 2026)
+
+HOW TO UPLOAD ON ITCH
+1. Edit game > Uploads > delete (or replace) the old web zip.
+2. Upload salt-sound-sportfishing-web.zip and tick "This file will be played in the browser".
+3. Keep the same embed size. Save, then post the devlog below.
+
+---------------------------------------------------------------
+DEVLOG POST (copy/paste)
+
+Title: Real Season, Real Tides, New Hands on the Rod
+
+Big update from the Surf City Pier.
+
+THE FISH FOLLOW THE SEASON
+What bites now depends on the real water temperature off Topsail. Cold water brings drum, sea mullet and specks. As it warms up you get spot, croaker, blues, sheepshead and flounder. At 70°F and up come Spanish, kings, pompano, sharks and rays. Fish that are out of season still turn up as the odd stray, so winter is slower and different, but never dead.
+
+TIDES AND BITE TIMES
+The tide now rises and falls as the day goes on, starting from the live tide. Moving water bites best and slack water slows it down. Sheepshead, flounder, specks and drum like the incoming tide; blues, Spanish and spot like the outgoing. Last light is the blitz for blues, Spanish and kings. Sharks and rays come out after dark. The fishing report shows what's in season, the next high and low tide, and when the evening bite starts.
+
+NEW FIRST-PERSON HANDS AND ROD
+A brand-new first-person rig built from Captain Eddie's own pier footage: rod in the right hand, cranking with the left. It has its own cast, idle and reel animations, and the handle turns as fast as you crank.
+
+PIER FIXES
+- Rods now sit in the rail holders instead of floating over the rail.
+- The camera no longer breaks when a fish runs under the pier.
+- Offshore: the back of the boat no longer glitches or goes see-through.
+
+MORE FISH
+Bluefish, pompano, Spanish mackerel, southern stingray, spot, croaker and pinfish, plus the SPOT RUN and CROAKER CHORUS challenges.
+
+COMING SOON: KAYAK FISHING
+A sharkmouth kayak with Captain Eddie in the seat. The challenge: reel your fish in before the sharks get it, or you. Donations help us finish it sooner.
+
+Thanks to Surf City Pier for helping spread the word. Tight lines!
+---------------------------------------------------------------
