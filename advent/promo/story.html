@@ -9,7 +9,7 @@ body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-
 .p{top:690px;font:46px/1.2 L;color:#ffd23f;text-shadow:0 4px 0 #5a1f14,0 6px 18px rgba(0,0,0,.7)}
 .lb{position:absolute;left:150px;right:150px;top:840px;background:rgba(255,244,214,.96);border:8px solid #d9a441;border-radius:32px;padding:22px 34px 18px}
 .lb h3{margin:0 0 10px;font:44px L;color:#c0392b;text-align:center}
-.r{display:flex;font:38px/1.6 N;font-weight:800;color:#20323d}.r b{width:70px;color:#1f7f99}.r span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r i{font-style:normal;color:#2f9e5b;padding-left:16px}
+.r{display:flex;font:38px/1.6 N;font-weight:800;color:#20323d}.r b{width:84px;color:#1f7f99}.r span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r i{font-style:normal;color:#2f9e5b;padding-left:16px}
 .q{top:1330px;font:54px L;color:#fff;text-shadow:0 4px 14px rgba(0,0,0,.9)}
 .box{position:absolute;left:290px;top:1430px;width:500px;height:120px;border:6px dashed rgba(255,244,214,.7);border-radius:30px}
 .f{top:1580px;font:32px/1.35 N;font-weight:800;color:#ffe9b8;text-shadow:0 3px 10px rgba(0,0,0,.9)}
@@ -22,7 +22,7 @@ body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-
 <div class="box"></div>
 <div class="c f" id="f">Every run counts · Missed days stay open<br>Surf City · Topsail Island</div>
 <script>
-// Live daily Story: days left + today's open day + current top 5. Screenshot at 1080x1920.
+// Live daily Story: days left + today's open day + all players (up to 10). Screenshot at 1080x1920.
 const END = Date.parse("2026-12-25T04:59:59Z");
 const left = Math.max(0, Math.ceil((END - Date.now()) / 86400000));
 document.getElementById("n").textContent = left;
@@ -31,9 +31,14 @@ const et = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_
 const day = et.getMonth() === 11 ? Math.min(18, Math.max(1, et.getDate() - 6)) : 18;
 document.getElementById("h").textContent = `🏆 LEADERBOARD · DAY ${day} IS OPEN`;
 fetch("https://captain-eddie-tournaments.lovable.app/api/public/tiki/leaderboard").then(r => r.json()).then(j => {
-  const top = (j.top || []).slice(0, 5);
+  const top = (j.top || []).slice(0, 10);
   document.getElementById("rows").innerHTML = top.length ? top.map(r => `<div class="r"><b>#${r.rank}</b><span>${r.name}</span><i>${Number(r.total).toLocaleString()}</i></div>`).join("") : `<div class="r"><span>Be the first on the board!</span></div>`;
   if (top[0]) document.getElementById("q").textContent = `Can you catch ${top[0].name.split(" ")[0]}? 👇`;
+  // Push the call-to-action, link box and footer below the board so longer lists fit.
+  if (top.length > 7) document.querySelectorAll(".r").forEach(r => { r.style.fontSize = "34px"; r.style.lineHeight = "1.4"; });
+  const lb = document.querySelector(".lb").getBoundingClientRect();
+  const shift = Math.min(200, Math.max(0, Math.round(lb.bottom + 70 - 1330)));
+  [[".q", 1330], [".box", 1430], [".f", 1580]].forEach(([sel, y]) => document.querySelector(sel).style.top = (y + shift) + "px");
   document.body.dataset.ready = "1";
 }).catch(() => { document.body.dataset.ready = "1"; });
 </script></body></html>
