@@ -93,6 +93,7 @@ export function signupForm(onDone, lead) {
     <h2>WIN A 2-HOUR PONTOON TOUR FOR 6!</h2>
     ${lead ? `<p style="text-align:center;color:#2f9e5b;font-size:16px">${lead}</p>` : ""}
     <p>The <b>Tiki Tours Christmas Eve Contest</b>: your total is your best score on each day added together. Highest total when entries close on <b>Christmas Eve at 11:59 PM ET</b> wins ${PRIZE} in Surf City, NC.</p>
+    <p style="color:#1f7f99;font-size:13px">Played before? Use the same email and your scores stay together.</p>
     <label>Player name (shown on the leaderboard)</label>
     <input type="text" id="tf-name" maxlength="20" placeholder="CaptainJess" value="${(s.name || "").replace(/"/g, "")}">
     <label>Email (private: only used to contact the winner)</label>

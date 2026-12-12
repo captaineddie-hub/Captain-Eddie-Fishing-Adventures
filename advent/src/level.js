@@ -38,7 +38,7 @@ export class Level extends Phaser.Scene {
     this.cameras.main.fadeIn(300, 8, 26, 38);
     this.rng = mulberry(this.day * 7919);
     this.t = 0; this.dist = 0; this.L = cfg.len * SPEED;
-    this.timeLeft = Math.round(cfg.len * (this.day <= 3 ? 1.3 : 1.18 - this.day * 0.008)); this.extraT = this.timeLeft - Math.round(cfg.len * (this.day <= 2 ? 0.92 : 0.84 - this.day * 0.006)); this.score = 0; this.combo = 0; this.bestCombo = 0;
+    this.timeLeft = Math.round(cfg.len * (this.day <= 3 ? 1.3 : 1.2)); this.extraT = this.timeLeft - Math.round(cfg.len * (this.day <= 2 ? 0.92 : 0.84 - this.day * 0.006)); this.score = 0; this.combo = 0; this.bestCombo = 0;
     this.delivered = 0; this.perfects = 0; this.coins = 0; this.hits = 0; this.turtlesSaved = 0; this.dolphinBonus = 0;
     this.gotOrn = false; this.state = "intro";
     let tutDone = false; try { tutDone = localStorage.getItem("tiki_tut_done") === "1"; } catch (e) {}
@@ -452,7 +452,7 @@ export class Level extends Phaser.Scene {
     this.hits++; this.combo = 0; this.inv = 1.3;
     this.cameras.main.shake(260, 0.01);
     sfx("hit");
-    this.addTime(-3);
+    this.addTime(-2);
     if (this.stock > 0) { this.stock--; this.refreshStack(); }
     this.vy = -360; this.jy = Math.min(this.jy, -2);
     const msg = o.kind === "turtle" ? "EASY! MIND THE TURTLES" : o.kind === "sandbar" ? "RAN AGROUND!" : o.kind === "pelican" ? "PELICAN!" : "BUMP!";
