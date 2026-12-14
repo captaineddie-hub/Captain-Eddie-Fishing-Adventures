@@ -38,7 +38,8 @@ export class Level extends Phaser.Scene {
     this.cameras.main.fadeIn(300, 8, 26, 38);
     this.rng = mulberry(this.day * 7919);
     this.t = 0; this.dist = 0; this.L = cfg.len * SPEED;
-    this.timeLeft = Math.round(cfg.len * (this.day <= 3 ? 1.3 : 1.2)); this.extraT = this.timeLeft - Math.round(cfg.len * (this.day <= 2 ? 0.92 : 0.84 - this.day * 0.006)); this.score = 0; this.combo = 0; this.bestCombo = 0;
+    this.grace = Math.round(cfg.len * 0.25); // extra cushion so new players can finish; scoring and stars ignore it
+    this.timeLeft = Math.round(cfg.len * (this.day <= 3 ? 1.3 : 1.2)) + this.grace; this.extraT = this.timeLeft - Math.round(cfg.len * (this.day <= 2 ? 0.92 : 0.84 - this.day * 0.006)); this.score = 0; this.combo = 0; this.bestCombo = 0;
     this.delivered = 0; this.perfects = 0; this.coins = 0; this.hits = 0; this.turtlesSaved = 0; this.dolphinBonus = 0;
     this.gotOrn = false; this.state = "intro";
     let tutDone = false; try { tutDone = localStorage.getItem("tiki_tut_done") === "1"; } catch (e) {}
@@ -562,7 +563,7 @@ export class Level extends Phaser.Scene {
     const tl = Math.max(0, Math.ceil(this.timeLeft));
     let stars = 0;
     if (made) { stars = 1; if (this.delivered >= need2) stars = 2; if (stars === 2 && tl >= cfg.goal[1] + this.extraT) stars = 3; }
-    if (made) this.score += tl * 50;
+    if (made) this.score += Math.max(0, tl - this.grace) * 50; // same time bonus as before the cushion, so scores stay fair
     const ch = cfg.challenge;
     const chal = made && ({ nohit: this.hits === 0, perfect: this.perfects >= (ch.n || 0), coins: this.coins >= (ch.n || 0), combo: this.bestCombo >= (ch.n || 0),
       ornament: this.gotOrn, turtles: this.turtlesSaved >= (ch.n || 0), deliver: this.delivered >= (ch.n || 0) })[ch.kind];

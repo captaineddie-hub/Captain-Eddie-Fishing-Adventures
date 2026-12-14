@@ -31,7 +31,7 @@ const et = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_
 const day = et.getMonth() === 11 ? Math.min(18, Math.max(1, et.getDate() - 6)) : 18;
 document.getElementById("h").textContent = `🏆 LEADERBOARD · DAY ${day} IS OPEN`;
 fetch("https://captain-eddie-tournaments.lovable.app/api/public/tiki/leaderboard").then(r => r.json()).then(j => {
-  const top = (j.top || []).slice(0, 10);
+  const top = (j.top || []).slice(0, 8);
   document.getElementById("rows").innerHTML = top.length ? top.map(r => `<div class="r"><b>#${r.rank}</b><span>${r.name}</span><i>${Number(r.total).toLocaleString()}</i></div>`).join("") : `<div class="r"><span>Be the first on the board!</span></div>`;
   if (top[0]) document.getElementById("q").textContent = `Can you catch ${top[0].name.split(" ")[0]}? 👇`;
   // Push the call-to-action, link box and footer below the board so longer lists fit.
